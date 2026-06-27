@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI & SQL: The Industry Transformation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        :root {
+            --bg-main: #f8fafc;
+            --sidebar-bg: #0f172a;
+            --accent: #3b82f6;
+            --text-primary: #1e293b;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+
+        .nav-item.active {
+            background-color: rgba(59, 130, 246, 0.2);
+            border-left: 4px solid var(--accent);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="flex h-screen overflow-hidden">
+
+    <!-- Sidebar Navigation -->
+    <aside class="w-64 bg-[#0f172a] text-white flex-shrink-0 flex flex-col hidden md:flex">
+        <div class="p-6">
+            <h1 class="text-xl font-bold tracking-tight text-blue-400">SQL<span class="text-white">AI</span> INSIGHTS</h1>
+            <p class="text-xs text-slate-400 mt-1 uppercase tracking-widest">Industry Analysis 2026</p>
+        </div>
+        <nav class="flex-1 mt-4 px-4 space-y-2">
+            <button onclick="showSection('executive')" class="nav-item w-full text-left p-3 rounded-lg flex items-center gap-3 transition-all active" id="btn-executive">
+                <span>📊</span> Executive Dashboard
+            </button>
+            <button onclick="showSection('evolution')" class="nav-item w-full text-left p-3 rounded-lg flex items-center gap-3 transition-all" id="btn-evolution">
+                <span>⏳</span> Evolution Timeline
+            </button>
+            <button onclick="showSection('tools')" class="nav-item w-full text-left p-3 rounded-lg flex items-center gap-3 transition-all" id="btn-tools">
+                <span>🛠️</span> AI Toolchain
+            </button>
+            <button onclick="showSection('mechanics')" class="nav-item w-full text-left p-3 rounded-lg flex items-center gap-3 transition-all" id="btn-mechanics">
+                <span>🧠</span> Technical Mechanics
+            </button>
+            <button onclick="showSection('impact')" class="nav-item w-full text-left p-3 rounded-lg flex items-center gap-3 transition-all" id="btn-impact">
+                <span>⚖️</span> Risks & Benefits
+            </button>
+            <button onclick="showSection('future')" class="nav-item w-full text-left p-3 rounded-lg flex items-center gap-3 transition-all" id="btn-future">
+                <span>🚀</span> The Future Professional
+            </button>
+        </nav>
+        <div class="p-6 border-t border-slate-800 text-xs text-slate-500">
+            Source: Senior AI Researcher Report
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 overflow-y-auto custom-scrollbar bg-slate-50">
+        
+        <!-- Section: Executive Dashboard -->
+        <section id="executive" class="content-section p-8 max-w-6xl mx-auto">
+            <header class="mb-10">
+                <h2 class="text-3xl font-bold text-slate-900">Executive Summary: The Paradigm Shift</h2>
+                <p class="text-slate-600 mt-2">SQL development is transitioning from manual syntax-heavy writing to intent-driven semantic data engineering.</p>
+            </header>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+                <div class="glass-card p-6 rounded-xl shadow-sm border-l-4 border-blue-500">
+                    <h3 class="text-sm font-semibold text-slate-500 uppercase">Productivity Boost</h3>
+                    <p class="text-4xl font-bold text-slate-900 mt-2">+50%</p>
+                    <p class="text-xs text-green-600 mt-1 font-medium">Reported in high-intensity workflows</p>
+                </div>
+                <div class="glass-card p-6 rounded-xl shadow-sm border-l-4 border-indigo-500">
+                    <h3 class="text-sm font-semibold text-slate-500 uppercase">Migration Savings</h3>
+                    <p class="text-4xl font-bold text-slate-900 mt-2">$1.2M</p>
+                    <p class="text-xs text-slate-500 mt-1 font-medium">Avg. overhead reduction for legacy banks</p>
+                </div>
+                <div class="glass-card p-6 rounded-xl shadow-sm border-l-4 border-cyan-500">
+                    <h3 class="text-sm font-semibold text-slate-500 uppercase">Job Market Shift</h3>
+                    <p class="text-4xl font-bold text-slate-900 mt-2">35%</p>
+                    <p class="text-xs text-slate-500 mt-1 font-medium">Growth in hybrid AI-DB role postings</p>
+                </div>
+            </div>
+
+            <div class="glass-card p-8 rounded-2xl shadow-md mb-8">
+                <h3 class="text-xl font-bold mb-4">Core Takeaways</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <p class="text-slate-700 leading-relaxed">
+                            Integration of Large Language Models (LLMs) into IDEs has shortened development cycles and democratized querying. We are witnessing a transition where human effort is shifting from cognitive load on exact syntax to <strong>semantic verification and data governance</strong>.
+                        </p>
+                        <div class="mt-6 flex flex-wrap gap-2">
+                            <span class="bg-blue-100 text-blue-800 text-xs font-bold px-3 py-1 rounded-full uppercase">Zero-ETL</span>
+                            <span class="bg-indigo-100 text-indigo-800 text-xs font-bold px-3 py-1 rounded-full uppercase">Autonomous DBA</span>
+                            <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full uppercase">NL2SQL</span>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="efficiencyChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Evolution Timeline -->
+        <section id="evolution" class="content-section p-8 max-w-6xl mx-auto hidden">
+            <header class="mb-10 text-center">
+                <h2 class="text-3xl font-bold text-slate-900">From Syntax to Intent</h2>
+                <p class="text-slate-600 mt-2">Tracing the historical trajectory of database development.</p>
+            </header>
+
+            <div class="space-y-8 relative before:content-[''] before:absolute before:left-8 before:top-4 before:bottom-4 before:w-1 before:bg-blue-200">
+                <div class="relative pl-20 group">
+                    <div class="absolute left-6 top-1 w-5 h-5 rounded-full bg-blue-500 border-4 border-white shadow-sm z-10"></div>
+                    <div class="glass-card p-6 rounded-xl shadow-sm transition-transform group-hover:-translate-y-1">
+                        <span class="text-blue-600 font-bold">1970s - 1990s</span>
+                        <h4 class="text-lg font-bold mt-1">Declarative Foundations</h4>
+                        <p class="text-sm text-slate-600 mt-2">SQL origins. The focus was on set theory and strict declarative syntax. Manual query tuning was the primary role of a developer.</p>
+                    </div>
+                </div>
+                <div class="relative pl-20 group">
+                    <div class="absolute left-6 top-1 w-5 h-5 rounded-full bg-indigo-500 border-4 border-white shadow-sm z-10"></div>
+                    <div class="glass-card p-6 rounded-xl shadow-sm transition-transform group-hover:-translate-y-1">
+                        <span class="text-indigo-600 font-bold">2000s - 2010s</span>
+                        <h4 class="text-lg font-bold mt-1">Scale & Abstraction</h4>
+                        <p class="text-sm text-slate-600 mt-2">NoSQL rise, ORMs, and Cloud Data Warehousing. Abstracted the "how" even further, but syntax complexity remained high.</p>
+                    </div>
+                </div>
+                <div class="relative pl-20 group">
+                    <div class="absolute left-6 top-1 w-5 h-5 rounded-full bg-cyan-500 border-4 border-white shadow-sm z-10 animate-pulse"></div>
+                    <div class="glass-card p-6 rounded-xl shadow-sm transition-transform group-hover:-translate-y-1 bg-gradient-to-br from-white to-cyan-50">
+                        <span class="text-cyan-600 font-bold">2020s (Present)</span>
+                        <h4 class="text-lg font-bold mt-1">AI-Native SQL Era</h4>
+                        <p class="text-sm text-slate-600 mt-2">LLMs process natural language intent directly to dialact-specific code. Humans shift toward architecting and verifying rather than typing.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Toolchain -->
+        <section id="tools" class="content-section p-8 max-w-6xl mx-auto hidden">
+            <header class="mb-10">
+                <h2 class="text-3xl font-bold text-slate-900">The Modern AI Toolchain</h2>
+                <p class="text-slate-600 mt-2">A mapping of tools categorized by enterprise use case.</p>
+            </header>
+
+            <div class="flex flex-wrap gap-4 mb-8">
+                <button onclick="filterTools('all')" class="px-4 py-2 bg-slate-200 rounded-lg text-sm font-medium hover:bg-slate-300 transition-colors filter-btn active-filter" data-filter="all">All Tools</button>
+                <button onclick="filterTools('ide')" class="px-4 py-2 bg-slate-200 rounded-lg text-sm font-medium hover:bg-slate-300 transition-colors filter-btn" data-filter="ide">IDE Clients</button>
+                <button onclick="filterTools('cloud')" class="px-4 py-2 bg-slate-200 rounded-lg text-sm font-medium hover:bg-slate-300 transition-colors filter-btn" data-filter="cloud">Cloud-Native</button>
+                <button onclick="filterTools('copilot')" class="px-4 py-2 bg-slate-200 rounded-lg text-sm font-medium hover:bg-slate-300 transition-colors filter-btn" data-filter="copilot">Copilots</button>
+            </div>
+
+            <div id="toolGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Injected via JS -->
+            </div>
+        </section>
+
+        <!-- Section: Mechanics -->
+        <section id="mechanics" class="content-section p-8 max-w-6xl mx-auto hidden">
+            <header class="mb-10">
+                <h2 class="text-3xl font-bold text-slate-900">Technical Deep Dive: How AI Writes SQL</h2>
+                <p class="text-slate-600 mt-2">Understanding the RAG loop and metadata context injection.</p>
+            </header>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                <div class="space-y-6">
+                    <div class="p-5 glass-card rounded-xl border-l-4 border-blue-500">
+                        <h4 class="font-bold flex items-center gap-2"><span>1.</span> Metadata Context Injection</h4>
+                        <p class="text-sm text-slate-600 mt-1">Tools retrieve DDL, column constraints, and primary/foreign keys to inject into the LLM context via RAG.</p>
+                    </div>
+                    <div class="p-5 glass-card rounded-xl border-l-4 border-indigo-500">
+                        <h4 class="font-bold flex items-center gap-2"><span>2.</span> Execution Plan Analysis</h4>
+                        <p class="text-sm text-slate-600 mt-1">AI identifies bottlenecks, rewriting $O(N^2)$ nested loops into optimized $O(N \log N)$ hash joins.</p>
+                    </div>
+                    <div class="p-5 glass-card rounded-xl border-l-4 border-cyan-500">
+                        <h4 class="font-bold flex items-center gap-2"><span>3.</span> Dialect Transpilation</h4>
+                        <p class="text-sm text-slate-600 mt-1">Converting complex structures (e.g., T-SQL's OUTER APPLY to PostgreSQL's LATERAL JOIN) automatically.</p>
+                    </div>
+                </div>
+                <div class="bg-slate-900 p-8 rounded-2xl text-slate-300 shadow-xl overflow-hidden relative">
+                    <div class="absolute top-2 left-4 text-[80px] font-black opacity-5 pointer-events-none select-none">CODE</div>
+                    <h5 class="text-blue-400 font-mono text-sm mb-4"># AI-Optimized Transformation</h5>
+                    <pre class="font-mono text-xs leading-relaxed">
+-- FROM: Generic AI Query
+SELECT * FROM orders WHERE id IN (SELECT order_id FROM logs);
+
+-- TO: Context-Aware Optimized
+SELECT o.* 
+FROM orders o
+INNER JOIN (
+    SELECT DISTINCT order_id 
+    FROM logs
+) l ON o.id = l.order_id
+/* Optimization: Using Hash Join over Nested Loop */</pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Risks & Benefits -->
+        <section id="impact" class="content-section p-8 max-w-6xl mx-auto hidden">
+            <header class="mb-10 text-center">
+                <h2 class="text-3xl font-bold text-slate-900">Quantifiable Impact & Risk Assessment</h2>
+                <p class="text-slate-600 mt-2">Balancing extreme productivity with operational security.</p>
+            </header>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <div class="glass-card p-6 rounded-2xl shadow-sm">
+                    <h3 class="font-bold text-lg mb-6 flex items-center gap-2">
+                        <span class="p-2 bg-green-100 rounded text-green-600 text-sm">✓</span> Core Benefits
+                    </h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <span class="text-blue-500 mt-1">•</span>
+                            <div>
+                                <p class="font-semibold text-sm">Friction-Free Transpilation</p>
+                                <p class="text-xs text-slate-500">Move effortlessly between Snowflake, PostgreSQL, and legacy T-SQL.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-blue-500 mt-1">•</span>
+                            <div>
+                                <p class="font-semibold text-sm">Automated Error Remediation</p>
+                                <p class="text-xs text-slate-500">Instant debugging of transaction deadlocks and syntax exceptions.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="glass-card p-6 rounded-2xl shadow-sm">
+                    <h3 class="font-bold text-lg mb-6 flex items-center gap-2 text-red-600">
+                        <span class="p-2 bg-red-100 rounded text-red-600 text-sm">!</span> Risk Matrix
+                    </h3>
+                    <div class="chart-container">
+                        <canvas id="riskChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-6 bg-amber-50 border border-amber-200 rounded-xl">
+                <h4 class="text-amber-800 font-bold mb-2">Researcher's Warning: The "Black Box" Effect</h4>
+                <p class="text-sm text-amber-700 leading-relaxed">
+                    Synthetically generated queries may solve the prompt but exhaust database resources. Security vulnerabilities like SQL Injection remain a threat if outputs are not strictly parameterized and human-verified.
+                </p>
+            </div>
+        </section>
+
+        <!-- Section: Future -->
+        <section id="future" class="content-section p-8 max-w-6xl mx-auto hidden">
+            <header class="mb-10">
+                <h2 class="text-3xl font-bold text-slate-900">Career Evolution: The Modern Professional</h2>
+                <p class="text-slate-600 mt-2">Strategic recommendations for navigating the AI era.</p>
+            </header>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                <div class="glass-card p-8 rounded-2xl shadow-sm border-t-4 border-blue-500">
+                    <h3 class="font-bold text-xl mb-6">Skill Upgrades Required</h3>
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex justify-between text-xs font-bold mb-1 uppercase text-slate-500">
+                                <span>AI Prompt Engineering</span>
+                                <span>High Priority</span>
+                            </div>
+                            <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+                                <div class="bg-blue-500 h-full w-[90%]"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs font-bold mb-1 uppercase text-slate-500">
+                                <span>Vector Database Integration</span>
+                                <span>Emerging</span>
+                            </div>
+                            <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+                                <div class="bg-indigo-500 h-full w-[65%]"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs font-bold mb-1 uppercase text-slate-500">
+                                <span>Data Governance</span>
+                                <span>Critical</span>
+                            </div>
+                            <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+                                <div class="bg-emerald-500 h-full w-[80%]"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card p-8 rounded-2xl shadow-sm">
+                    <h3 class="font-bold text-xl mb-6">Strategic Action Plan</h3>
+                    <div class="space-y-4 text-sm">
+                        <div class="flex gap-4">
+                            <div class="flex-shrink-0 w-8 h-8 rounded-full bg-slate-900 text-white flex items-center justify-center font-bold text-xs">1</div>
+                            <p class="text-slate-600"><strong>Adopt Native IDEs:</strong> Immediately integrate AI utilities like GitHub Copilot or DataGrip AI for boilerplate generation.</p>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="flex-shrink-0 w-8 h-8 rounded-full bg-slate-900 text-white flex items-center justify-center font-bold text-xs">2</div>
+                            <p class="text-slate-600"><strong>Master Verification:</strong> Shift your role to being a human-in-the-loop expert who verifies execution plans and security boundaries.</p>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="flex-shrink-0 w-8 h-8 rounded-full bg-slate-900 text-white flex items-center justify-center font-bold text-xs">3</div>
+                            <p class="text-slate-600"><span><strong>Deepen Architecture:</strong></span> Double down on indexing strategies, transaction isolation levels, and partition logic.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center p-10 bg-slate-900 text-white rounded-3xl overflow-hidden relative">
+                <div class="relative z-10">
+                    <h3 class="text-2xl font-bold mb-4 italic">"AI doesn't kill SQL; it supercharges it."</h3>
+                    <p class="text-slate-400 max-w-2xl mx-auto">The industry now demands professionals who know how to architect database schemas and secure data pipelines that power the AI systems themselves.</p>
+                </div>
+                <div class="absolute top-0 right-0 w-64 h-64 bg-blue-500 rounded-full blur-[100px] opacity-20 -mr-32 -mt-32"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // --- Data & Initialization ---
+        const toolsData = [
+            { name: "DBeaver AI / DataGrip", cat: "ide", desc: "Inline schema-aware autocompletion and error debugging.", tags: ["IDE", "Local"] },
+            { name: "GitHub Copilot", cat: "copilot", desc: "Cross-file contextual awareness for multi-language apps.", tags: ["Global", "Copilot"] },
+            { name: "Snowflake Cortex", cat: "cloud", desc: "Conversational data search and contextual schema indexing.", tags: ["Enterprise", "Cloud"] },
+            { name: "Azure SQL Copilot", cat: "cloud", desc: "Automatic query tuning and serverless management.", tags: ["Cloud", "MS"] },
+            { name: "SQLAI.ai", cat: "copilot", desc: "Optimized dialect transpilation and synthetic data generation.", tags: ["Utility", "Dialect"] },
+            { name: "Amazon Q", cat: "copilot", desc: "Generative BI and query optimization within AWS ecosystem.", tags: ["AWS", "Enterprise"] }
+        ];
+
+        let charts = {};
+
+        // --- Navigation Logic ---
+        function showSection(id) {
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(s => s.classList.add('hidden'));
+            // Remove active nav class
+            document.querySelectorAll('.nav-item').forEach(btn => btn.classList.remove('active'));
+            
+            // Show target
+            document.getElementById(id).classList.remove('hidden');
+            document.getElementById('btn-' + id).classList.add('active');
+            
+            // Initialize charts if entering specific sections
+            if (id === 'executive') initExecutiveChart();
+            if (id === 'impact') initImpactCharts();
+        }
+
+        // --- Tools Filter Logic ---
+        function filterTools(category) {
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active-filter', 'bg-blue-500', 'text-white'));
+            const activeBtn = document.querySelector(`[data-filter="${category}"]`);
+            activeBtn.classList.add('active-filter', 'bg-blue-500', 'text-white');
+
+            const container = document.getElementById('toolGrid');
+            container.innerHTML = '';
+
+            const filtered = category === 'all' ? toolsData : toolsData.filter(t => t.cat === category);
+
+            filtered.forEach(tool => {
+                const card = `
+                    <div class="glass-card p-5 rounded-xl border border-slate-200 hover:border-blue-400 transition-all group">
+                        <div class="flex justify-between items-start mb-2">
+                            <h4 class="font-bold text-slate-900">${tool.name}</h4>
+                            <span class="text-[10px] bg-slate-100 px-2 py-1 rounded text-slate-500 uppercase font-bold tracking-tighter">${tool.cat}</span>
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">${tool.desc}</p>
+                        <div class="mt-4 flex gap-1">
+                            ${tool.tags.map(tag => `<span class="text-[9px] bg-blue-50 text-blue-600 px-2 py-0.5 rounded font-medium">${tag}</span>`).join('')}
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += card;
+            });
+        }
+
+        // --- Chart Initialization ---
+        function initExecutiveChart() {
+            if (charts.exec) return;
+            const ctx = document.getElementById('efficiencyChart').getContext('2d');
+            charts.exec = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Syntax Reference', 'Writing Boilerplate', 'Logic Verification', 'Performance Tuning'],
+                    datasets: [
+                        { label: 'Traditional (Hours)', data: [15, 40, 20, 25], backgroundColor: '#cbd5e1' },
+                        { label: 'AI-Assisted (Hours)', data: [2, 10, 35, 12], backgroundColor: '#3b82f6' }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    indexAxis: 'y',
+                    plugins: {
+                        legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 10 } } },
+                        title: { display: true, text: 'Time Allocation Comparison (Simulated Week)', font: { size: 12, weight: 'bold' } }
+                    },
+                    scales: {
+                        x: { stacked: false, grid: { display: false } },
+                        y: { stacked: false, ticks: { font: { size: 10 } } }
+                    }
+                }
+            });
+        }
+
+        function initImpactCharts() {
+            if (charts.risk) return;
+            const ctxRisk = document.getElementById('riskChart').getContext('2d');
+            
+            charts.risk = new Chart(ctxRisk, {
+                type: 'bubble',
+                data: {
+                    datasets: [{
+                        label: 'Operational Risks',
+                        data: [
+                            { x: 80, y: 70, r: 15, label: 'Hallucinations' },
+                            { x: 90, y: 90, r: 20, label: 'Security (SQLi)' },
+                            { x: 40, y: 85, r: 10, label: 'Data Leakage' },
+                            { x: 60, y: 50, r: 12, label: 'Inefficiency' }
+                        ],
+                        backgroundColor: 'rgba(239, 68, 68, 0.6)',
+                        borderColor: '#ef4444'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        tooltip: {
+                            callbacks: {
+                                label: (ctx) => `${ctx.raw.label}: Severity ${ctx.raw.y}, Likelihood ${ctx.raw.x}`
+                            }
+                        }
+                    },
+                    scales: {
+                        x: { title: { display: true, text: 'Likelihood %', font: { size: 10 } }, min: 0, max: 100 },
+                        y: { title: { display: true, text: 'Severity Score', font: { size: 10 } }, min: 0, max: 100 }
+                    }
+                }
+            });
+        }
+
+        // --- Entry Point ---
+        window.onload = () => {
+            showSection('executive');
+            filterTools('all');
+        };
+    </script>
+</body>
+</html>
